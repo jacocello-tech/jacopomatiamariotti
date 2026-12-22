@@ -13,8 +13,27 @@
 <nav><a href="index.html">Home</a><a href="biografia.html">Biografia</a><a href="progetti.html">Progetti</a><a href="orchestra.html">Orchestra</a><a href="ascolta.html">Ascolta</a><a href="galleria.html">Galleria</a><a href="concerti.html">Concerti</a><a href="stampa.html">Stampa</a><a href="contatti.html" aria-current="page">Contatti</a></nav>
 </div></header>
 
-<header class="pagehead"><p class="kicker">08</p><h1>Contatti</h1><p>Profili ufficiali e canali di ascolto.</p></header>
+<header class="pagehead"><p class="kicker">08</p><h1>Contatti</h1><p>Contatti diretti, profili ufficiali e canali di ascolto.</p></header>
 <section class="wrap" style="padding-top:24px">
+  <h2>Contatti diretti</h2>
+  <ul class="rows">
+    <li><span class="when">Email</span><span id="direct-email"><noscript>jacocello [at] gmail.com</noscript></span></li>
+    <li><span class="when">WhatsApp</span><span><a href="https://wa.me/393888098455">+39 388 809 8455</a></span></li>
+  </ul>
+  <script>
+  (function(){
+    var u = "jacocello", d = "gmail.com", addr = u + "@" + d;
+    var el = document.getElementById("direct-email");
+    if (el) {
+      var a = document.createElement("a");
+      a.href = "mailto:" + addr;
+      a.textContent = addr;
+      el.appendChild(a);
+    }
+  })();
+  </script>
+
+  <h2 style="margin-top:56px">Profili e ascolto</h2>
   <div class="links">
     <a href="https://www.facebook.com/jacopo.m.mariotti/">Facebook</a>
     <a href="https://www.instagram.com/jacopomatiamariotti/">Instagram</a>
