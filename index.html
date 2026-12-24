@@ -2,18 +2,23 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Home — Jacopo Matia Mariotti</title>
+<meta name="description" content="Sito ufficiale di Jacopo Matia Mariotti, violoncellista di formazione classica tra jazz, musica contemporanea ed elettronica. Membro dell’Orchestra Sinfonica G. Rossini e del duo Aura Q.">
+<title>Jacopo Matia Mariotti — Violoncello, Tastiere, Elettronica</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="top"><div class="bar">
-<a class="brand" href="index.html">Jacopo Matia Mariotti</a>
-<nav><a href="index.html" aria-current="page">Home</a><a href="biografia.html">Biografia</a><a href="progetti.html">Progetti</a><a href="orchestra.html">Orchestra</a><a href="ascolta.html">Ascolta</a><a href="galleria.html">Galleria</a><a href="concerti.html">Concerti</a><a href="stampa.html">Stampa</a><a href="contatti.html">Contatti</a></nav>
-</div></header>
-
-<section class="hero" style="background-image:url('img/hero.jpg')">
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html">Jacopo Matia Mariotti</a>
+    <nav aria-label="Navigazione principale"><a href="index.html" aria-current="page">Home</a><a href="biografia.html">Biografia</a><a href="progetti.html">Progetti</a><a href="orchestra.html">Orchestra</a><a href="ascolta.html">Ascolta</a><a href="galleria.html">Galleria</a><a href="concerti.html">Concerti</a><a href="stampa.html">Stampa</a><a href="contatti.html">Contatti</a></nav>
+  </div>
+</header>
+<main>
+<section class="hero" aria-label="Introduzione">
   <div class="copy">
     <p class="kicker">Musicista</p>
     <h1>Jacopo Matia<br>Mariotti</h1>
@@ -23,11 +28,25 @@
 <section class="wrap">
   <p class="lead">Violoncellista di formazione classica, attraversa jazz, musica contemporanea ed elettronica. Con Marco Fagotti forma il duo Aura Q.</p>
   <div class="cards">
-    <a class="card" href="biografia.html"><img src="img/ritratto.jpg" alt="Jacopo Matia Mariotti al violoncello" style="object-position:center 18%"><div class="body"><div class="num">01</div><h3>Biografia</h3><p class="small">Studi, perfezionamento e percorso tra classica e jazz.</p></div></a>
-    <a class="card" href="progetti.html"><img src="img/solo/auraq-solo.jpg" alt="Jacopo Matia Mariotti, ritratto" style="object-position:center 22%"><div class="body"><div class="num">02</div><h3>Progetti</h3><p class="small">Aura Q, composizioni e collaborazioni.</p></div></a>
-    <a class="card" href="concerti.html"><img src="img/solo/live-solo.jpg" alt="Jacopo Matia Mariotti dal vivo con Aura Q" style="object-position:center 32%"><div class="body"><div class="num">03</div><h3>Concerti</h3><p class="small">Prossimo appuntamento: 19 dicembre 2026, Brosso.</p></div></a>
+    <a class="card" href="biografia.html">
+      <div class="card-media"><img loading="lazy" src="img/ritratto.jpg" alt="Jacopo Matia Mariotti al violoncello" width="1000" height="1500" style="object-position: center 16%" decoding="async"></div>
+      <div class="body"><div class="num">01</div><h2>Biografia</h2><p class="small">Studi, perfezionamento e percorso tra classica e jazz.</p></div>
+    </a>
+    <a class="card" href="progetti.html">
+      <div class="card-media"><img loading="lazy" src="img/auraq-ritratto.jpg" alt="Jacopo Matia Mariotti, ritratto promozionale Aura Q" width="1133" height="1600" style="object-position: center 36%" decoding="async"></div>
+      <div class="body"><div class="num">02</div><h2>Progetti</h2><p class="small">Aura Q, composizioni e collaborazioni.</p></div>
+    </a>
+    <a class="card" href="concerti.html">
+      <div class="card-media"><img loading="lazy" src="img/auraq-live-ljos.jpg" alt="Jacopo Matia Mariotti dal vivo con Aura Q" width="1800" height="1606" style="object-position: center 28%" decoding="async"></div>
+      <div class="body"><div class="num">03</div><h2>Concerti</h2><p class="small">Date, festival e archivio dei concerti.</p></div>
+    </a>
   </div>
 </section>
-
-<footer><span>© 2026 Jacopo Matia Mariotti</span><span>Violoncello · Tastiere · Elettronica</span></footer>
-</body></html>
+</main>
+<footer>
+  <span>© 2026 Jacopo Matia Mariotti</span>
+  <span>Violoncello · Tastiere · Elettronica</span>
+</footer>
+<script src="js/onde.js" defer></script>
+</body>
+</html>
