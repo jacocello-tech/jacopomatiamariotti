@@ -718,3 +718,166 @@ p, li, figcaption, dd, dt, blockquote, td, .lead {
 .kicker, .hero .role, .card .num, .year, .when {
   text-transform: uppercase;
 }
+
+/* ===== v6: video nella hero, barra in alto ispirata a liminalmusic.it, menu mobile, selettore lingua ===== */
+
+/* Video di sfondo della home */
+.hero { overflow: hidden; }
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  z-index: 0;
+  pointer-events: none;
+  background: transparent;
+}
+.hero-video.is-off { display: none; }
+.hero::after {
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 11, 10, 0.10) 0%,
+    rgba(12, 11, 10, 0.22) 45%,
+    rgba(12, 11, 10, 0.62) 78%,
+    rgba(12, 11, 10, 0.80) 100%
+  );
+}
+.hero .copy { z-index: 2; text-shadow: 0 1px 18px rgba(0, 0, 0, 0.45), 0 0 2px rgba(0, 0, 0, 0.35); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-video { display: none; }
+}
+
+/* Barra in alto */
+.bar { max-width: 1560px; gap: 16px 28px; }
+.navwrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px 22px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.navwrap nav { gap: 6px 16px; }
+.ext {
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+  white-space: nowrap;
+}
+.extlink {
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--accent);
+  padding: 2px 0;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.extlink:hover { color: var(--accent); }
+.extlink span { letter-spacing: 0; font-size: 11px; }
+.lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 30px;
+  padding: 0 8px;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease;
+}
+.lang:hover { background: var(--accent); }
+.menu-toggle, .menu-btn { display: none; }
+
+footer .foot-links a { text-decoration: none; border-bottom: 1px solid var(--line); }
+footer .foot-links a:hover { border-color: var(--ink); color: var(--ink); }
+
+/* Sotto 1240px: menu a comparsa (burger), come sui siti con molte voci */
+@media (max-width: 1419px) {
+  header.top { position: sticky; top: 0; }
+  .bar {
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    padding: 14px 5vw;
+  }
+  .brand { font-size: 14px; }
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 6px 0;
+    user-select: none;
+  }
+  .menu-ico, .menu-ico::before, .menu-ico::after {
+    display: block;
+    width: 22px;
+    height: 1px;
+    background: var(--ink);
+    position: relative;
+  }
+  .menu-ico::before, .menu-ico::after { content: ""; position: absolute; left: 0; }
+  .menu-ico::before { top: -6px; }
+  .menu-ico::after { top: 6px; }
+  .menu-toggle {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    margin: 0;
+  }
+  .menu-toggle:focus-visible + .menu-btn { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .navwrap {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 0 14px;
+    border-top: 1px solid var(--line);
+    margin-top: 12px;
+  }
+  .menu-toggle:checked ~ .navwrap { display: flex; }
+  .navwrap nav { flex-direction: column; align-items: flex-start; gap: 0; }
+  .navwrap nav a { font-size: 13px; padding: 9px 0; }
+  .ext {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 14px 0 0;
+    margin-top: 8px;
+    gap: 10px 20px;
+    flex-wrap: wrap;
+  }
+}
+
+
+/* v6: barra su una sola riga su desktop */
+@media (min-width: 1420px) {
+  .bar { padding-left: 3.5vw; padding-right: 3.5vw; gap: 14px 22px; }
+  .navwrap { gap: 8px 18px; }
+  .navwrap nav { gap: 6px 13px; flex-wrap: nowrap; }
+  .navwrap nav a { letter-spacing: 0.16em; }
+  .ext { gap: 8px 13px; padding-left: 16px; }
+  .extlink { letter-spacing: 0.16em; }
+}

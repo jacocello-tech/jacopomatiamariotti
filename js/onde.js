@@ -293,6 +293,9 @@
 
   function trigger(target, cx, cy) {
     if (reduced && reduced.matches) { cssRipple(target, cx, cy, true); return; }
+    // Hero con video in riproduzione: il ripple WebGL mostrerebbe la foto di sfondo, quindi solo anelli CSS.
+    var hv = target.classList && target.classList.contains('hero') ? target.querySelector('.hero-video:not(.is-off)') : null;
+    if (hv) { cssRipple(target, cx, cy, false); return; }
     if (!webglRipple(target, cx, cy)) cssRipple(target, cx, cy, false);
   }
 
