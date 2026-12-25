@@ -1,0 +1,170 @@
+/* Musica di sottofondo: album Daylight di Aura Q, tracce 01–08 in sequenza, poi di nuovo 01.
+   Parte solo al gesto dell'utente. Stato salvato in localStorage tra le pagine. */
+(function () {
+  'use strict';
+
+  var KEY = 'auraq-daylight';
+  var VOLUME = 0.35;
+  var TRACKS = [
+    { file: '01-peoples.mp3', title: 'Peoples' },
+    { file: '02-primeroses.mp3', title: 'Primeroses' },
+    { file: '03-sand.mp3', title: 'Sand' },
+    { file: '04-pearl.mp3', title: 'Pearl' },
+    { file: '05-sea.mp3', title: 'Sea' },
+    { file: '06-moth.mp3', title: 'Moth' },
+    { file: '07-playground.mp3', title: 'Playground' },
+    { file: '08-snow.mp3', title: 'Snow' }
+  ];
+
+  var root = document.querySelector('.daylight-player');
+  if (!root) return;
+
+  var btn = root.querySelector('.daylight-toggle');
+  var titleEl = root.querySelector('.daylight-title');
+  var audio = root.querySelector('audio');
+  var base = root.getAttribute('data-base') || 'audio/daylight/';
+  var lang = (document.documentElement.lang || 'it').toLowerCase();
+  var labels = lang.indexOf('en') === 0
+    ? { play: 'Play Daylight', pause: 'Pause Daylight' }
+    : { play: 'Riproduci Daylight', pause: 'Metti in pausa Daylight' };
+
+  var index = 0;
+  var wantPlay = false;
+  var seeking = false;
+  var saveTimer = 0;
+  var lastTime = 0;
+
+  audio.preload = 'none';
+  audio.volume = VOLUME;
+  audio.setAttribute('preload', 'none');
+
+  function readState() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== 'object') return null;
+      return data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeState() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        playing: wantPlay,
+        index: index,
+        time: (audio.currentTime > 0 ? audio.currentTime : lastTime) || 0
+      }));
+    } catch (e) {}
+  }
+
+  function setUi(playing) {
+    root.classList.toggle('is-playing', playing);
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    btn.setAttribute('aria-label', playing ? labels.pause : labels.play);
+    if (playing) {
+      titleEl.hidden = false;
+      titleEl.textContent = 'Aura Q — ' + TRACKS[index].title;
+    } else {
+      titleEl.hidden = true;
+    }
+  }
+
+  function srcFor(i) {
+    return base + TRACKS[i].file;
+  }
+
+  function loadTrack(i, time) {
+    index = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
+    seeking = true;
+    audio.src = srcFor(index);
+    var target = time > 0 ? time : 0;
+    lastTime = target;
+    function applyTime() {
+      if (target > 0 && isFinite(audio.duration) && target < audio.duration) {
+        try { audio.currentTime = target; } catch (e) {}
+      }
+      seeking = false;
+    }
+    if (audio.readyState >= 1) applyTime();
+    else audio.addEventListener('loadedmetadata', applyTime, { once: true });
+  }
+
+  function playNow() {
+    wantPlay = true;
+    var p = audio.play();
+    if (p && p.then) {
+      p.then(function () {
+        setUi(true);
+        writeState();
+      }).catch(function () {
+        setUi(false);
+      });
+    } else {
+      setUi(true);
+      writeState();
+    }
+  }
+
+  function pauseNow() {
+    wantPlay = false;
+    lastTime = audio.currentTime || lastTime;
+    audio.pause();
+    setUi(false);
+    writeState();
+  }
+
+  btn.addEventListener('click', function () {
+    if (!audio.getAttribute('src')) loadTrack(index, 0);
+    if (audio.paused) playNow();
+    else pauseNow();
+  });
+
+  audio.addEventListener('ended', function () {
+    loadTrack(index + 1, 0);
+    if (wantPlay) playNow();
+  });
+
+  audio.addEventListener('timeupdate', function () {
+    if (seeking || audio.paused) return;
+    lastTime = audio.currentTime || lastTime;
+    if (saveTimer) return;
+    saveTimer = window.setTimeout(function () {
+      saveTimer = 0;
+      writeState();
+    }, 1000);
+  });
+
+  window.addEventListener('pagehide', writeState);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') writeState();
+  });
+
+  var saved = readState();
+  if (saved) {
+    if (typeof saved.index === 'number' && saved.index >= 0 && saved.index < TRACKS.length) {
+      index = saved.index;
+    }
+    var resumeTime = typeof saved.time === 'number' && saved.time > 0 ? saved.time : 0;
+    lastTime = resumeTime;
+    if (saved.playing) {
+      loadTrack(index, resumeTime);
+      wantPlay = true;
+      var resume = audio.play();
+      if (resume && resume.then) {
+        resume.then(function () {
+          setUi(true);
+          writeState();
+        }).catch(function () {
+          setUi(false);
+        });
+      }
+    } else {
+      setUi(false);
+    }
+  } else {
+    setUi(false);
+  }
+})();
