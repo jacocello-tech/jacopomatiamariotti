@@ -25,11 +25,15 @@
   var nextBtn = root.querySelector('.daylight-next');
   var titleEl = root.querySelector('.daylight-title');
   var audio = root.querySelector('audio');
-  var base = root.getAttribute('data-base') || 'audio/daylight/';
-  var lang = (document.documentElement.lang || 'it').toLowerCase();
-  var labels = lang.indexOf('en') === 0
-    ? { play: 'Play Daylight', pause: 'Pause Daylight', prev: 'Previous track', next: 'Next track' }
-    : { play: 'Riproduci Daylight', pause: 'Metti in pausa Daylight', prev: 'Brano precedente', next: 'Brano successivo' };
+  function audioBase() {
+    return root.getAttribute('data-base') || 'audio/daylight/';
+  }
+  function labels() {
+    var lang = (document.documentElement.lang || 'it').toLowerCase();
+    return lang.indexOf('en') === 0
+      ? { play: 'Play Daylight', pause: 'Pause Daylight', prev: 'Previous track', next: 'Next track' }
+      : { play: 'Riproduci Daylight', pause: 'Metti in pausa Daylight', prev: 'Brano precedente', next: 'Brano successivo' };
+  }
 
   var index = 0;
   var wantPlay = false;
@@ -41,8 +45,13 @@
   audio.preload = 'none';
   audio.volume = VOLUME;
   audio.setAttribute('preload', 'none');
-  if (prevBtn) prevBtn.setAttribute('aria-label', labels.prev);
-  if (nextBtn) nextBtn.setAttribute('aria-label', labels.next);
+  function syncControlLabels() {
+    var lab = labels();
+    if (prevBtn) prevBtn.setAttribute('aria-label', lab.prev);
+    if (nextBtn) nextBtn.setAttribute('aria-label', lab.next);
+  }
+  syncControlLabels();
+  window.__daylightSyncLabels = syncControlLabels;
 
   function readState() {
     try {
@@ -69,7 +78,9 @@
   function setUi(playing) {
     root.classList.toggle('is-playing', playing);
     btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    btn.setAttribute('aria-label', playing ? labels.pause : labels.play);
+    var lab = labels();
+    btn.setAttribute('aria-label', playing ? lab.pause : lab.play);
+    syncControlLabels();
     if (playing || titlePinned) {
       titleEl.hidden = false;
       titleEl.textContent = 'Aura Q — ' + TRACKS[index].title;
@@ -79,7 +90,7 @@
   }
 
   function srcFor(i) {
-    return base + TRACKS[i].file;
+    return audioBase() + TRACKS[i].file;
   }
 
   function loadTrack(i, time) {
