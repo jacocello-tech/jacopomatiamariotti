@@ -5,6 +5,7 @@
 
   var KEY = 'auraq-daylight';
   var VOLUME = 0.35;
+  var RESTART_AFTER = 3;
   var TRACKS = [
     { file: '01-peoples.mp3', title: 'Peoples' },
     { file: '02-primeroses.mp3', title: 'Primeroses' },
@@ -20,23 +21,28 @@
   if (!root) return;
 
   var btn = root.querySelector('.daylight-toggle');
+  var prevBtn = root.querySelector('.daylight-prev');
+  var nextBtn = root.querySelector('.daylight-next');
   var titleEl = root.querySelector('.daylight-title');
   var audio = root.querySelector('audio');
   var base = root.getAttribute('data-base') || 'audio/daylight/';
   var lang = (document.documentElement.lang || 'it').toLowerCase();
   var labels = lang.indexOf('en') === 0
-    ? { play: 'Play Daylight', pause: 'Pause Daylight' }
-    : { play: 'Riproduci Daylight', pause: 'Metti in pausa Daylight' };
+    ? { play: 'Play Daylight', pause: 'Pause Daylight', prev: 'Previous track', next: 'Next track' }
+    : { play: 'Riproduci Daylight', pause: 'Metti in pausa Daylight', prev: 'Brano precedente', next: 'Brano successivo' };
 
   var index = 0;
   var wantPlay = false;
   var seeking = false;
   var saveTimer = 0;
   var lastTime = 0;
+  var titlePinned = false;
 
   audio.preload = 'none';
   audio.volume = VOLUME;
   audio.setAttribute('preload', 'none');
+  if (prevBtn) prevBtn.setAttribute('aria-label', labels.prev);
+  if (nextBtn) nextBtn.setAttribute('aria-label', labels.next);
 
   function readState() {
     try {
@@ -64,7 +70,7 @@
     root.classList.toggle('is-playing', playing);
     btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     btn.setAttribute('aria-label', playing ? labels.pause : labels.play);
-    if (playing) {
+    if (playing || titlePinned) {
       titleEl.hidden = false;
       titleEl.textContent = 'Aura Q — ' + TRACKS[index].title;
     } else {
@@ -116,14 +122,44 @@
     writeState();
   }
 
+  function currentTime() {
+    return audio.currentTime > 0 ? audio.currentTime : lastTime;
+  }
+
+  function changeTrack(nextIndex, restart) {
+    var keepPlaying = wantPlay || !audio.paused;
+    loadTrack(nextIndex, 0);
+    titlePinned = true;
+    if (keepPlaying) playNow();
+    else {
+      wantPlay = false;
+      audio.pause();
+      setUi(false);
+      writeState();
+    }
+  }
+
+  function goNext() {
+    changeTrack(index + 1);
+  }
+
+  function goPrev() {
+    if (currentTime() > RESTART_AFTER) changeTrack(index);
+    else changeTrack(index - 1);
+  }
+
   btn.addEventListener('click', function () {
     if (!audio.getAttribute('src')) loadTrack(index, 0);
     if (audio.paused) playNow();
     else pauseNow();
   });
 
+  if (prevBtn) prevBtn.addEventListener('click', goPrev);
+  if (nextBtn) nextBtn.addEventListener('click', goNext);
+
   audio.addEventListener('ended', function () {
     loadTrack(index + 1, 0);
+    titlePinned = true;
     if (wantPlay) playNow();
   });
 

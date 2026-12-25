@@ -872,7 +872,9 @@ footer .foot-links a:hover { border-color: var(--ink); color: var(--ink); }
   pointer-events: none;
 }
 .daylight-player audio { display: none; }
-.daylight-toggle {
+.daylight-toggle,
+.daylight-prev,
+.daylight-next {
   pointer-events: auto;
   width: 44px;
   height: 44px;
@@ -887,9 +889,28 @@ footer .foot-links a:hover { border-color: var(--ink); color: var(--ink); }
   padding: 0;
   box-shadow: 0 1px 0 rgba(23, 22, 20, 0.04);
 }
-.daylight-toggle:focus-visible {
+.daylight-toggle:focus-visible,
+.daylight-prev:focus-visible,
+.daylight-next:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+.daylight-prev span,
+.daylight-next span {
+  display: block;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+.daylight-prev span {
+  border-width: 5px 8px 5px 0;
+  border-color: transparent var(--ink) transparent transparent;
+  margin-right: 1px;
+}
+.daylight-next span {
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent var(--ink);
+  margin-left: 1px;
 }
 .daylight-ico {
   display: block;
