@@ -946,3 +946,76 @@ footer .foot-links a:hover { border-color: var(--ink); color: var(--ink); }
 }
 .daylight-title[hidden] { display: none; }
 
+
+/* ===== proposte foto 27 dic: foto nuove mostrate intere, senza ritaglio ===== */
+.foto-intere {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  margin-top: 16px;
+}
+.foto-intere.tre {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.foto-intere.section-gap {
+  margin-top: 64px;
+}
+.foto-intere figure {
+  margin: 0;
+}
+.foto-intere img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1);
+}
+.foto-intere > figure:only-child {
+  max-width: 640px;
+}
+.segnaposto {
+  border: 1px dashed var(--accent);
+  padding: 10px 14px;
+  color: var(--mute);
+  font-size: 14px;
+}
+@media (max-width: 860px) {
+  .foto-intere.tre {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .foto-intere,
+  .foto-intere.tre {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== proposte foto 27 dic, secondo giro: scheda Hangartfest e link mappa dei concerti ===== */
+.scheda-anni {
+  margin: -6px 0 10px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--mute);
+}
+.progetto-foto > p.small {
+  margin: -6px 0 0;
+}
+a.mappa {
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.2s ease;
+}
+a.mappa:hover {
+  border-bottom-color: var(--ink);
+}
+a.mappa .pin {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: 0.2em;
+  vertical-align: -0.08em;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
